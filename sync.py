@@ -16,6 +16,8 @@ ROUND_TO = 10           # redondea hacia arriba a la siguiente decena (314 -> 32
 ONLY_IN_STOCK = True
 IMG_PX = 320
 IMGS_PER_FILE = 80
+EXCLUIR = re.compile(r"feromon|pheromon", re.I)          # nunca publicar perfumes de feromonas
+EXCLUIR_CATEGORIAS = {"bienestar sexual"}
 UA = {"User-Agent": "Mozilla/5.0 (catalog-sync)"}
 
 
@@ -81,6 +83,9 @@ def main(out):
     prods = []
     for p in raw:
         if p.get("type") != "simple" and not p["prices"].get("price"):
+            continue
+        texto = " ".join([p.get("name", ""), p.get("short_description", ""), p.get("description", "")])
+        if EXCLUIR.search(texto) or any(c["name"].lower() in EXCLUIR_CATEGORIAS for c in p.get("categories", [])):
             continue
         cents = int(p["prices"]["price"] or 0)
         if cents <= 0 or (ONLY_IN_STOCK and not p.get("is_in_stock")):
