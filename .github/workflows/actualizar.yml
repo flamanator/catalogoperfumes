@@ -1,0 +1,33 @@
+name: Actualizar catálogo
+on:
+  schedule:
+    - cron: "13 11 * * *"   # diario 5:13 a.m. hora CDMX
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pillow
+      - name: Descargar catálogo del proveedor y aplicar margen
+        run: |
+          python3 sync.py site
+          n=$(python3 -c "import json;print(len(json.load(open('site/products.json'))['products']))")
+          echo "Productos: $n"
+          if [ "$n" -lt 50 ]; then echo "Muy pocos productos, no publico"; exit 1; fi
+      - name: Publicar en GitHub Pages (rama gh-pages)
+        run: |
+          cd site
+          git init -q -b gh-pages
+          git config user.name "catalogo-bot"
+          git config user.email "catalogo-bot@users.noreply.github.com"
+          git add -A
+          git commit -qm "Catálogo actualizado $(date -u +%F)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" gh-pages

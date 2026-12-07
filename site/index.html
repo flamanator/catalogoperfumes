@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Perfumes al Mayoreo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Manrope:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: boutique de perfumes que vende por caja: elegante pero directa, precios claros.
+   IDEA: la lista de precios impresa de una perfumería mayorista, con muestrario de frascos.
+   PICTURE: el muestrario mismo: rejilla de frascos con precio grande, y el pedido que se arma abajo.
+   COLOUR and TYPE: vino profundo dominante, rosa vivo de acento, blanco rosado de fondo; Italiana + Manrope.
+   LAYOUT: cabecera vino a todo lo ancho, controles fijos, rejilla adaptable, barra de pedido fija abajo. */
+:root{color-scheme:light dark;--bg:light-dark(#fbf7f6,#160a10);--card:light-dark(#fff,#24121a);--ink:light-dark(#22101a,#f6e9ee);--mute:light-dark(#7a6570,#b9a0ab);--wine:#4a0f27;--rose:#ff4f86;--line:light-dark(#ecdfe4,#3a2029)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}
+header{background:var(--wine);color:#fbeef3}
+header .in{max-width:1240px;margin:auto;display:flex;flex-wrap:wrap;gap:12px 32px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(36px,6vw,52px)/1.05 Italiana,serif;margin:0;text-wrap:balance}
+header p{margin:6px 0 0;color:#e8c9d5;max-width:60ch}
+header .in{align-items:center}
+.tx{flex:1 1 320px}.st{font-size:15px}.st b{color:#fff;font-size:20px}
+.shelf{flex:1 1 440px;display:flex;align-items:flex-end;justify-content:center;gap:clamp(6px,1.4vw,14px);padding:20px 12px 0;position:relative;min-height:230px}
+.shelf::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:12px;border-radius:3px;background:linear-gradient(#a3405f,#3a0a1e);box-shadow:0 14px 30px #0007}
+.shelf button{all:unset;cursor:pointer;flex:0 1 110px;border-radius:12px 12px 4px 4px;overflow:hidden;background:#fff;box-shadow:0 0 0 1px #ffffff22;-webkit-box-reflect:below 14px linear-gradient(transparent 55%,#fff4);transition:transform .25s}
+.shelf button:nth-child(1),.shelf button:nth-child(5){height:120px}.shelf button:nth-child(2),.shelf button:nth-child(4){height:160px}.shelf button:nth-child(3){height:200px;flex-basis:140px}
+.shelf button:hover,.shelf button:focus-visible{transform:translateY(-6px)}
+.shelf img{width:100%;height:100%;object-fit:cover;display:block}
+.shelf .tag{position:absolute;top:0;right:8px;background:var(--rose);color:#fff;font-size:13px;font-weight:800;padding:4px 12px;border-radius:999px}
+@media(prefers-reduced-motion:reduce){.shelf button{transition:none}}
+@media(max-width:600px){.shelf{min-height:170px;flex-basis:100%}.shelf button:nth-child(1),.shelf button:nth-child(5){height:80px}.shelf button:nth-child(2),.shelf button:nth-child(4){height:110px}.shelf button:nth-child(3){height:140px}}
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:1240px;margin:auto;padding:12px max(5vw,16px);display:flex;flex-wrap:wrap;gap:10px}
+input,select,button{font:inherit;font-size:16px;color:inherit}
+input[type=search],select{min-height:44px;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:0 14px}
+input[type=search]{flex:1 1 240px}
+:focus-visible{outline:3px solid var(--rose);outline-offset:2px}
+main{max-width:1240px;margin:auto;padding:24px max(5vw,16px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:16px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:1;background:light-dark(#f3e9ed,#2e1922);display:grid;place-items:center}
+.ph img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .4s}.ph img.ok{opacity:1}
+.c .b{padding:12px 14px 14px;display:flex;flex-direction:column;gap:6px;flex:1}
+.c h3{font-size:15px;font-weight:600;line-height:1.3;margin:0;flex:1}
+.pr{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pr b{font-size:22px;white-space:nowrap}.pr small{color:var(--mute);font-size:13px;white-space:nowrap}
+.q{display:flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.q button{width:44px;height:44px;border:0;background:transparent;cursor:pointer;font-size:20px}
+.q button:hover{background:color-mix(in srgb,var(--rose) 14%,transparent)}
+.q input{flex:1;width:100%;height:44px;border:0;text-align:center;background:transparent;font-weight:800}
+.c.on{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
+.empty{padding:60px 0;text-align:center;color:var(--mute)}
+.note{color:var(--mute);font-size:13px;margin-top:28px}
+.ord{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--wine);color:#fff;padding:12px max(5vw,16px);display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ord .t{font-size:15px}.ord .t b{font-size:22px;white-space:nowrap}
+.btn{min-height:44px;padding:0 20px;border-radius:999px;border:0;background:var(--rose);color:#fff;font-weight:800;cursor:pointer}
+.btn.g{background:transparent;border:1px solid currentColor}
+dialog{max-width:min(640px,94vw);width:100%;border:0;border-radius:16px;background:var(--card);color:var(--ink);padding:0}
+dialog::backdrop{background:#0008}
+.dh{background:var(--wine);color:#fff;padding:18px 22px;display:flex;justify-content:space-between;align-items:center}
+.dh h2{font:400 32px/1.05 Italiana,serif;margin:0}
+.db{padding:18px 22px;max-height:60vh;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left}
+td.n,th.n{text-align:right;white-space:nowrap}
+.df{padding:14px 22px 20px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.df .btn.g{color:var(--ink)}
+#msg{font-size:14px;color:var(--mute)}
+@media(prefers-reduced-motion:reduce){.ph img{transition:none}}
+@media(max-width:600px){table{font-size:13px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.c .b{padding:10px}.c h3{font-size:14px}.pr{flex-wrap:wrap;gap:0 6px}.pr b{font-size:19px}.q button{width:40px}.ord{flex-wrap:nowrap;gap:10px}.ord .btn{padding:0 14px}#clr{display:none}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+  <div class="tx"><h1>Perfumes al Mayoreo</h1>
+  <p>Lista de precios por pieza para revendedores. Elige cantidades, revisa tu total y manda el pedido por WhatsApp.</p>
+  <p class="st"><b id="cnt">—</b> modelos en existencia, precios del <b id="upd">—</b></p></div>
+  <div class="shelf" id="shelf" aria-label="Más vendidos"></div>
+</div></header>
+<div class="bar"><div class="in">
+  <input type="search" id="q" placeholder="Buscar perfume o marca…" aria-label="Buscar">
+  <select id="sort" aria-label="Ordenar">
+    <option value="new">Más recientes</option><option value="lo">Precio: menor a mayor</option>
+    <option value="hi">Precio: mayor a menor</option><option value="az">Nombre A–Z</option><option value="st">Más existencias</option>
+  </select>
+  <select id="gen" aria-label="Tipo"><option value="">Todos</option><option>Mujer</option><option>Hombre</option><option>Unisex</option></select>
+</div></div>
+<main>
+  <div class="grid" id="grid"><p class="empty">Cargando catálogo…</p></div>
+  <p class="note" id="foot">Precios en pesos mexicanos (MXN) por pieza. Existencias sujetas a disponibilidad al confirmar el pedido.</p>
+</main>
+<div class="ord"><div class="t"><span id="op">0 piezas</span> · <b id="ot">$0</b></div>
+  <div style="display:flex;gap:8px"><button class="btn g" id="clr">Vaciar</button><button class="btn" id="see">Ver pedido</button></div></div>
+<dialog id="dlg">
+  <div class="dh"><h2>Tu pedido</h2><button class="btn g" id="x" aria-label="Cerrar">Cerrar</button></div>
+  <div class="db" id="lines"></div>
+  <div class="df"><button class="btn" id="copy">Copiar pedido</button><a class="btn g" id="wa" href="#" style="display:inline-flex;align-items:center;text-decoration:none">Enviar por WhatsApp</a><span id="msg"></span></div>
+</dialog>
+<script>
+{
+// ===== Configuración =====
+const WHATSAPP = "";      // tu número con lada, ej. "5215512345678" (vacío = WhatsApp elige el contacto)
+const MIN_PIEZAS = 0;     // mínimo de piezas por pedido (0 = sin mínimo)
+// ==========================
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money = n => '$' + n.toLocaleString('es-MX');
+let P = [], IMG = {}, cart = {};
+try { cart = JSON.parse(localStorage.getItem('pedido') || '{}') } catch (e) {}
+const save = () => { try { localStorage.setItem('pedido', JSON.stringify(cart)) } catch (e) {} };
+const byId = id => P.find(p => p.id == id);
+
+function list() {
+  const q = $('q').value.trim().toLowerCase(), g = $('gen').value, s = $('sort').value;
+  let r = P.filter(p => (!q || p.n.toLowerCase().includes(q)) && (!g || p.g === g));
+  const cmp = {lo:(a,b)=>a.p-b.p, hi:(a,b)=>b.p-a.p, az:(a,b)=>a.n.localeCompare(b.n,'es'), st:(a,b)=>(b.s||0)-(a.s||0)}[s];
+  return cmp ? r.slice().sort(cmp) : r;
+}
+function card(p) {
+  const n = cart[p.id] || 0, src = IMG[p.id];
+  return `<article class="c${n?' on':''}" data-id="${p.id}">
+    <div class="ph">${src ? `<img class="ok" alt="${esc(p.n)}" src="${src}">` : `<img alt="${esc(p.n)}">`}</div>
+    <div class="b"><h3>${esc(p.n)}</h3>
+      <div class="pr"><b>${money(p.p)}</b><small>${p.s ? p.s + ' disp.' : ''}</small></div>
+      <div class="q"><button data-d="-1" aria-label="Menos">−</button><input inputmode="numeric" value="${n}" aria-label="Cantidad"><button data-d="1" aria-label="Más">+</button></div>
+    </div></article>`;
+}
+function render() {
+  const r = list();
+  $('grid').innerHTML = r.length ? r.map(card).join('') : '<p class="empty">No hay perfumes que coincidan con tu búsqueda.</p>';
+}
+function totals() {
+  let pz = 0, t = 0;
+  for (const [id, n] of Object.entries(cart)) { const p = byId(id); if (!p) { delete cart[id]; continue } pz += n; t += n * p.p }
+  $('op').textContent = pz + (pz === 1 ? ' pieza' : ' piezas'); $('ot').textContent = money(t);
+  return {pz, t};
+}
+function setQty(id, n) {
+  const p = byId(id); if (!p) return;
+  n = Math.max(0, Math.min(isNaN(n) ? 0 : n, p.s || 9999));
+  n ? cart[id] = n : delete cart[id]; save();
+  const el = document.querySelector(`.c[data-id="${id}"]`);
+  if (el) { el.querySelector('input').value = n; el.classList.toggle('on', n > 0) }
+  totals();
+}
+$('grid').addEventListener('click', e => {
+  const b = e.target.closest('button[data-d]'); if (!b) return;
+  const id = b.closest('.c').dataset.id; setQty(id, (cart[id] || 0) + +b.dataset.d);
+});
+$('grid').addEventListener('change', e => { if (e.target.matches('.q input')) setQty(e.target.closest('.c').dataset.id, parseInt(e.target.value, 10)) });
+$('q').addEventListener('input', render); $('sort').addEventListener('change', render); $('gen').addEventListener('change', render);
+$('clr').addEventListener('click', () => { cart = {}; save(); render(); totals() });
+
+function orderText() {
+  const {pz, t} = totals();
+  const rows = Object.entries(cart).map(([id, n]) => { const p = byId(id); return `${n} x ${p.n} — ${money(p.p)} c/u = ${money(n * p.p)}` });
+  return `Hola, quiero hacer este pedido de mayoreo:\n\n${rows.join('\n')}\n\nTotal: ${pz} piezas · ${money(t)} MXN`;
+}
+$('see').addEventListener('click', () => {
+  const {pz, t} = totals(), ids = Object.keys(cart);
+  $('lines').innerHTML = ids.length ? `<table><thead><tr><th>Perfume</th><th class="n">Pzas</th><th class="n">Subtotal</th></tr></thead><tbody>${
+    ids.map(id => { const p = byId(id); return `<tr><td>${esc(p.n)}</td><td class="n">${cart[id]}</td><td class="n">${money(cart[id] * p.p)}</td></tr>` }).join('')
+  }<tr><th>Total</th><th class="n">${pz}</th><th class="n">${money(t)}</th></tr></tbody></table>` : '<p class="empty">Aún no agregas perfumes. Usa + en cada tarjeta.</p>';
+  const short = MIN_PIEZAS && pz < MIN_PIEZAS;
+  $('msg').textContent = short ? `El pedido mínimo es de ${MIN_PIEZAS} piezas (te faltan ${MIN_PIEZAS - pz}).` : '';
+  $('wa').href = 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(orderText());
+  $('wa').style.display = ids.length && !short ? 'inline-flex' : 'none';
+  $('copy').disabled = !ids.length;
+  $('dlg').showModal();
+});
+$('x').addEventListener('click', () => $('dlg').close());
+$('copy').addEventListener('click', async () => {
+  try { await navigator.clipboard.writeText(orderText()); $('msg').textContent = 'Pedido copiado. Pégalo en WhatsApp o en un mensaje.' }
+  catch (e) { $('msg').textContent = 'No se pudo copiar automáticamente.' }
+});
+
+fetch('products.json').then(r => r.json()).then(d => {
+  P = d.products;
+  $('cnt').textContent = P.length;
+  const [y, m, day] = d.updated.slice(0, 10).split('-').map(Number);
+  $('upd').textContent = new Date(y, m - 1, day).toLocaleDateString('es-MX', {day: 'numeric', month: 'short'});
+  render(); totals();
+  d.imgFiles.forEach(f => fetch(f).then(r => r.json()).then(m => {
+  Object.assign(IMG, m);
+    const shelf = $('shelf');
+    if (!shelf.children.length) {
+      const top = P.filter(p => m[p.id]).sort((a, b) => (b.s || 0) - (a.s || 0)).slice(0, 5);
+      [top[3], top[1], top[0], top[2], top[4]].filter(Boolean).forEach(p => {
+        const b = document.createElement('button'); b.title = p.n; b.setAttribute('aria-label', 'Ver ' + p.n);
+        const i = document.createElement('img'); i.alt = p.n; i.src = m[p.id]; b.append(i);
+        b.addEventListener('click', () => { $('q').value = p.n; render(); $('grid').scrollIntoView({behavior: 'smooth'}) });
+        shelf.append(b);
+      });
+      const t = document.createElement('span'); t.className = 'tag'; t.textContent = 'Más pedidos'; shelf.append(t);
+    }
+    for (const [id, src] of Object.entries(m)) {
+      const img = document.querySelector(`.c[data-id="${id}"] img`);
+      if (img && !img.src) { img.src = src; img.classList.add('ok') }
+    }
+  }).catch(() => {}));
+}).catch(() => { $('grid').innerHTML = '<p class="empty">No se pudo cargar el catálogo. Recarga la página.</p>' });
+}
+</script>
+</body>
+</html>
