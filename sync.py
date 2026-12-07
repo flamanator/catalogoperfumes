@@ -11,7 +11,8 @@ from PIL import Image
 
 API = "https://productoschinos.com.mx/wp-json/wc/store/v1/products"
 CATEGORY = 690          # "Perfumes"
-MARKUP = 1.5            # tu precio = precio proveedor x 1.5
+MARKUP = 1.7            # tu precio = precio proveedor x 1.7
+ROUND_TO = 10           # redondea hacia arriba a la siguiente decena (314 -> 320)
 ONLY_IN_STOCK = True
 IMG_PX = 320
 IMGS_PER_FILE = 80
@@ -93,7 +94,7 @@ def main(out):
             "id": p["id"],
             "n": name,
             "g": gender(html.unescape(p["name"])),
-            "p": math.ceil(cost * MARKUP),          # precio de venta (MXN, redondeado hacia arriba)
+            "p": int(math.ceil(round(cost * MARKUP, 2) / ROUND_TO) * ROUND_TO),  # precio de venta MXN
             "s": int(m.group(1)) if m else None,    # piezas disponibles (si el proveedor lo publica)
             "src": (img or {}).get("thumbnail") or (img or {}).get("src"),
         })
